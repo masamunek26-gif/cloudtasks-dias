@@ -10,3 +10,11 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 В другом терминале: `curl http://127.0.0.1:8000/health`. Ожидается `{"status":"ok"}`. В Codespaces открыть порт 8000 через панель Ports; проверить `/`, `/health`, `/docs`. URL Codespaces не является постоянным production-развёртыванием.
 
 Преподаватель: опубликовать этот каталог как шаблонный репозиторий, выполнить облачную приёмку из спецификации. Файл compose.lab.yml предназначен только для пробы PostgreSQL; переменная LAB_DB_PASSWORD должна быть задана до запуска. Не хранить пароль в репозитории.
+
+## Структура проекта
+
+- `app/main.py` — точка входа, создание объекта `FastAPI` и подключение маршрутов.
+- `app/api/routes.py` — описание маршрутов (`/`, `/health`, `/about`, `/info`).
+- `docs/architecture.md` — архитектурная записка и план развития.
+- `docs/architecture.png` — архитектурная схема проекта.
+- Запуск: `python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload`
