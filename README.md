@@ -27,3 +27,7 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 
 ```bash
 python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+## Статус второго модуля
+
+Второй модуль завершён: работают HTTP-лаборатория (`/lab`) и REST API задач (`/tasks`). Контракт описан в `docs/api-tasks.md` и `docs/api-review.md`, план — в `docs/module02-plan.md`. На текущем этапе данные задач хранятся в памяти процесса. Следующий этап — подключение PostgreSQL и постоянное хранение.
