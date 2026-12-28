@@ -18,3 +18,12 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 - `docs/architecture.md` — архитектурная записка и план развития.
 - `docs/architecture.png` — архитектурная схема проекта.
 - Запуск: `python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload`
+
+## REST API задач (`/tasks`)
+
+Реализован в `app/api/tasks.py` с моделями `TaskInput` и `TaskOut` (`app/schemas/task.py`). Контракт описан в `docs/api-tasks.md`.
+
+### Запуск
+
+```bash
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
