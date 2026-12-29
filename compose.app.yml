@@ -1,0 +1,26 @@
+# Дополнение к прежнему compose.lab.yml; первым указывайте именно его.
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cloudtasks:0.4.1
+    environment:
+      APP_ENV: development
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_USER: cloudtasks
+      DB_NAME: cloudtasks
+      LAB_DB_PASSWORD: ${LAB_DB_PASSWORD:?Set the existing database password}
+      AUTH_SECRET: ${AUTH_SECRET:?Set the existing JWT key}
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s

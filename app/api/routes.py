@@ -5,7 +5,7 @@ router = APIRouter()
 
 @router.get("/")
 def root():
-    return {"service": "CloudTasks", "version": "0.4.0"}
+    return {"service": "CloudTasks", "version": "0.4.1"}
 
 
 @router.get("/health")
@@ -18,7 +18,7 @@ def about():
     return {
         "service": "CloudTasks",
         "purpose": "Учебный сервис управления задачами",
-        "stage": "Первое серверное приложение",
+        "stage": "Контейнерная лаборатория (0.4.1)",
     }
 
 
