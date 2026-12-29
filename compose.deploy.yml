@@ -1,0 +1,7 @@
+# Третий файл после compose.lab.yml и compose.app.yml.
+services:
+  api:
+    image: ${CLOUDTASKS_IMAGE:?Select a locally built release image}
+    environment:
+      APP_ENV: staging
+    restart: unless-stopped

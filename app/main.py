@@ -7,7 +7,7 @@ from app.api.auth import router as auth_router
 from app.api.admin import router as admin_router
 from app.api.validation_errors import safe_validation_handler
 
-app = FastAPI(title="CloudTasks", version="0.4.1")
+app = FastAPI(title="CloudTasks", version="0.4.2")
 app.include_router(router)
 app.include_router(http_lab_router)
 app.include_router(tasks_router)
