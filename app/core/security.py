@@ -1,12 +1,10 @@
-import os
 from datetime import datetime, timedelta, timezone
 import jwt
 from pwdlib import PasswordHash
 from pwdlib.exceptions import UnknownHashError
+from app.core.config import get_settings
 
-SECRET = os.environ.get("AUTH_SECRET", "")
-if len(SECRET.encode("utf-8")) < 32:
-    raise RuntimeError("Задайте случайный AUTH_SECRET не менее 32 байт в терминале запуска")
+SECRET = get_settings().auth_secret.get_secret_value()
 ALGORITHM = "HS256"
 ISSUER = "CloudTasks"
 AUDIENCE = "CloudTasks API"

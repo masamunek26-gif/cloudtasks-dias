@@ -12,3 +12,4 @@ click==8.5.0
 h11==0.16.0
 -r requirements-db.txt
 -r requirements-auth.txt
+-r requirements-config.txt
