@@ -16,3 +16,4 @@ class User(Base):
     email: Mapped[str] = mapped_column(Text, unique=True)
     role: Mapped[str] = mapped_column(Text, server_default=text("'user'"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"))
+    password_hash: Mapped[str | None] = mapped_column(Text, nullable=True)
